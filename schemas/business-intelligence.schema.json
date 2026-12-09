@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vectra Business Intelligence Dossier",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "lead",
+    "research",
+    "identity",
+    "business",
+    "digital_presence",
+    "brand",
+    "opportunities",
+    "open_questions",
+    "sources"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "2.0.0"
+    },
+    "lead": {
+      "type": "object",
+      "required": [
+        "contact_name"
+      ],
+      "properties": {
+        "lead_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "contact_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "phone_original": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "phone_normalized": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "city_hint": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "state_hint": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "received_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": true
+    },
+    "research": {
+      "type": "object",
+      "required": [
+        "status",
+        "depth"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "DOSSIER_READY",
+            "PARTIAL_IDENTITY_REVIEW",
+            "NEEDS_CLIENT_CONFIRMATION",
+            "RESEARCH_BLOCKED"
+          ]
+        },
+        "depth": {
+          "enum": [
+            "quick",
+            "standard",
+            "deep"
+          ]
+        },
+        "started_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "completed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "identity": {
+      "type": "object",
+      "required": [
+        "status",
+        "confidence",
+        "candidates"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "confirmed",
+            "probable",
+            "ambiguous",
+            "unresolved"
+          ]
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low",
+            "unknown"
+          ]
+        },
+        "selected_candidate_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "candidates": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "resolution_notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "business": {
+      "type": "object"
+    },
+    "digital_presence": {
+      "type": "object"
+    },
+    "brand": {
+      "type": "object"
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "reputation": {
+      "type": "object"
+    },
+    "opportunities": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "handoff": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

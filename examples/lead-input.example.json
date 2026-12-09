@@ -1,0 +1,18 @@
+{
+  "event": "lead.created",
+  "event_id": "evt_demo_001",
+  "lead_id": "lead_demo_001",
+  "contact": {
+    "name": "Studio Exemplo",
+    "phone": "+55 51 99999-0000"
+  },
+  "business_hints": {
+    "city": "Porto Alegre",
+    "state": "RS",
+    "instagram_url": null,
+    "website_url": null,
+    "maps_url": null
+  },
+  "sales_notes": "Contato cadastrado após prospecção telefônica.",
+  "research_depth": "standard"
+}
